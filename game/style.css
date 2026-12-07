@@ -1,0 +1,69 @@
+/* The Clockwork Conservatory — stage framing.
+   The whole game is drawn on one 1280x720 canvas; this sheet only
+   letterboxes it, paints the room around it, and keeps the
+   screen-reader status line available without showing it. */
+
+:root {
+  color-scheme: dark;
+  --ink: #f4e8cf;
+  --deep: #0b1026;
+  --brass: #c9973f;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(1100px 620px at 50% 18%, #24305e 0%, #141b3d 46%, var(--deep) 100%);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  overflow: hidden;
+}
+
+#stage-wrap {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+}
+
+#game {
+  width: min(100vw - 20px, calc((100vh - 20px) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  display: block;
+  border: 2px solid color-mix(in srgb, var(--brass) 72%, black);
+  border-radius: 14px;
+  box-shadow:
+    0 24px 70px rgb(0 0 0 / 62%),
+    0 0 0 6px rgb(10 12 30 / 55%),
+    0 0 90px rgb(88 196 190 / 14%);
+  background: #101736;
+  cursor: pointer;
+  touch-action: manipulation;
+  outline: none;
+}
+
+#game:focus-visible {
+  border-color: #ffd98a;
+  box-shadow:
+    0 24px 70px rgb(0 0 0 / 62%),
+    0 0 0 4px rgb(255 217 138 / 55%),
+    0 0 90px rgb(88 196 190 / 20%);
+}
+
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-aspect-ratio: 16 / 9) {
+  #game { width: calc(100vw - 12px); }
+  #stage-wrap { padding: 6px; }
+}
